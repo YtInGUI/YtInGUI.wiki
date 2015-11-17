@@ -1,27 +1,31 @@
-通用代码规范
-组织规范
+# 通用代码规范
 
-项目目录
 
+## 组织规范
+
+### 项目目录
+
+```
 └── my_project_name
     ├── html
-    │   └── index.html
+    │   └── index.html
     ├── css
     ├── img
     ├── js
     ├── sass
-    │   └── style.scss
+    │   └── style.scss
     ├── pic
     ├── psd
     ├── sprite 雪碧图小图
     ├── jinja 模板引擎
-    │ └── index.html
-    │   └── include
-    │          ├── header.html
-    │          └── footer.html
+    │ └── index.html
+    │   └── include
+    │  		  ├── header.html
+    │  		  └── footer.html
     └── component 项目公用组件
-
-文件命名
+    
+```
+### 文件命名
 
 全部采用小写方式， 以下划线分隔。
 
@@ -29,7 +33,7 @@
 
 缩写虽然尽量短，但一定要意义明确。
 
-HTML
+## HTML
 
 缩进使用soft tab（4个空格）；
 
@@ -39,55 +43,53 @@ HTML
 
 属性名全小写，用中划线做分隔符；
 
-根据HTML5规范, 不用在自动闭合标签结尾处使用斜线,如<br>
+根据HTML5规范, 不用在自动闭合标签结尾处使用斜线,如`<br>`
 
-加上<html lang="en-us">
+加上`<html lang="en-us">`
 
-加上<meta charset="UTF-8">
+加上`<meta charset="UTF-8">`
 
 根据HTML5规范, 通常在引入CSS和JS时不需要指明 type，因为 text/css 和 text/javascript 分别是他们的默认值。
 
-通用模板
+### 通用模板
 
 待补充
 
-css
+## css
 
-命名规范
+###命名规范
 
 参考组件命名方式，去掉ui命名空间
 
 名称应当尽可能短，并且意义明确
 
-描述属性的class应该基于当前的class，手机端层级不超过3级，PC端层级不超过4级
+描述属性的class应该基于当前的class，手机端层级不超过_3级_，PC端层级不超过_4级_
 
 移动端使用时，dom结构并不会太复杂，因此不建议过多使用class嵌套，可以直接使用标签名的直接使用标签名。
 
-同一项目中的公用组件直接以项目名加组件开头，如vip-btn-primary，vip-dialog
+同一项目中的公用组件直接以项目名加组件开头，如`vip-btn-primary`，`vip-dialog`
 
-非公用组件和模块以mod开头，跟模块名，如mod-pay，基于这个class的子类不用再带这个前缀
+非公用组件和模块以mod开头，跟模块名，如`mod-pay`，基于这个class的子类不用再带这个前缀
 
 模块之间可以以section分隔
 
 id，scss中的变量、函数、混合，动画采用驼峰式命名
 
-常用缩写
-
+### 常用缩写
 参考css组件规范
 
-空格
+###空格
 
 使用soft tab（4个空格）。
 
-分号
-
+###分号
 每个属性声明末尾都要加分号。
 
-空格
+###空格
 
-属性值前，如color: red;
+属性值前，如`color: red;`
 
-选择器'>', '+', '~'前后，如.mod-pay > .dialog
+选择器'>', '+', '~'前后，如`.mod-pay > .dialog`
 
 '{'前
 
@@ -99,39 +101,42 @@ id，scss中的变量、函数、混合，动画采用驼峰式命名
 
 注释前后
 
-换行
+###换行
 
 '{'后和'}'前
-
+ 
 每个属性独占一行
 
 多个规则的分隔符','后，如：
+	
+		.mod-pay,
+		.mod-set {
+		    color: red;
+		}
 
-    .mod-pay,
-    .mod-set {
-        color: red;
-    }
-引号
+###引号
 
 最外层统一使用双引号；
 
 属性选择器中的属性值需要引号。
 
-属性
+###属性
 
-属性简写需要你非常清楚属性值的正确顺序，而且在大多数情况下并不需要设置属性简写中包含的所有值，所以建议尽量分开声明会更加清晰； 常见的属性简写包括：
+属性简写需要你非常清楚属性值的正确顺序，而且在大多数情况下并不需要设置属性简写中包含的所有值，所以建议尽量分开声明会更加清晰；
+常见的属性简写包括：
 
-margin
-padding
-font
-background
-transition
-animation
-媒体查询
+	margin
+	padding
+	font
+	background
+	transition
+	animation
+
+###媒体查询
 
 尽量将媒体查询的规则靠近与他们相关的规则，不要将他们一起放到一个独立的样式文件中，或者丢在文档的最底部，这样做只会让大家以后更容易忘记他们。
 
-SASS编写
+### SASS编写
 
 避免不必要的嵌套。
 
@@ -139,20 +144,21 @@ SASS编写
 
 声明顺序：
 
-1. @extend
-2. 不包含 @content 的 @include
-3. 包含 @content 的 @include
-4. 自身属性
-5. 嵌套规则
+	1. @extend
+	2. 不包含 @content 的 @include
+	3. 包含 @content 的 @include
+	4. 自身属性
+	5. 嵌套规则
+
 @import 引入的文件不需要开头的'_'和结尾的'.scss'；
 
-嵌套最多不能超过3层；
+嵌套最多不能超过_3层_；
 
 @extend 中使用placeholder选择器；
 
 去掉不必要的父级引用符号'&'。
 
-其他
+###其他
 
 不允许有空的规则；
 
